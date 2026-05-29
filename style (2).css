@@ -1,0 +1,684 @@
+// UNIVERSAL SUNO AI MUSIC DNA ENGINE V9
+// Lovechild DNA + Prompt Engine + Reactive Lyrics + Instrument Character Engine
+
+let experimentMutation = "";
+let lovechildDNA = "";
+
+// ===============================
+// MUTATION BANK
+// ===============================
+
+const mutationBank = [
+  "Balkan folk rhythm + futuristic synth design",
+  "Afrobeat pulse + cinematic pop chorus",
+  "Arabic maqam emotion + modern trap drums",
+  "Nordic cinematic folk + deep electronic bass",
+  "Japanese ambient minimalism + emotional pop vocals",
+  "Latin percussion + dreamy alt-pop atmosphere",
+  "industrial gospel power + orchestral tension",
+  "ethno synthwave + anthemic vocal hooks",
+  "tribal percussion hypnosis + radio-ready chorus",
+  "acoustic intimacy + explosive festival payoff",
+  "hyperpop chaos + orchestral emotional release",
+  "dark club pulse + sacred choir atmosphere",
+  "folk storytelling + future bass drops"
+];
+
+// ===============================
+// INSTRUMENT CHARACTER ENGINE
+// ===============================
+
+const instrumentCharacters = {
+  piano: "intimate piano emotion, cinematic human warmth",
+  strings: "dramatic orchestral emotion, wide cinematic lift",
+  violin: "fragile lyrical emotion, soaring melodic sadness",
+  cello: "deep emotional gravity, warm human melancholy",
+  guitar: "organic melodic drive, emotional string texture",
+  "acoustic guitar": "warm storytelling intimacy, natural folk emotion",
+  "electric guitar": "raw power, anthemic drive, emotional distortion",
+  bass: "physical low-end warmth, grounded groove foundation",
+  drums: "rhythmic impact, body movement, dynamic energy",
+  percussion: "earthy movement, ritual groove, human rhythm",
+  choir: "sacred communal power, spiritual emotional release",
+  synth: "modern electronic color, atmospheric emotional design",
+  pads: "wide ambient softness, emotional background glow",
+  brass: "bright heroic accents, celebratory lift",
+  trumpet: "bold melodic brightness, triumphant color",
+  saxophone: "soulful sensual warmth, expressive melodic emotion",
+  flute: "airy melodic lightness, mystical softness",
+  kaval: "Balkan airy folk soul, mystical pastoral breath",
+  gaida: "Bulgarian folk power, raw mountain spirit",
+  oud: "ancient Middle Eastern color, spiritual desert emotion",
+  saz: "Eastern folk tension, cinematic ethnic ornamentation",
+  sitar: "psychedelic spiritual shimmer, meditative exotic color",
+  tabla: "complex rhythmic sparkle, Indian percussive movement",
+  taiko: "massive ritual impact, cinematic Japanese power",
+  shamisen: "sharp Japanese folk texture, dramatic plucked tension",
+  erhu: "crying melodic expression, ancient emotional elegance",
+  "808": "deep modern low-end, urban physical pressure",
+  "808 bass": "sub-heavy modern pressure, trap-influenced weight",
+  kick: "physical pulse, dance impact",
+  snare: "sharp rhythmic snap, modern groove definition"
+};
+
+// ===============================
+// DIMENSION ATTRIBUTE ENGINE
+// ===============================
+
+const dimensionAttributes = {
+  melancholic: ["bittersweet emotional color", "minor-key sensitivity", "longing vocal phrasing", "nostalgic harmonic pull"],
+  euphoric: ["uplifting harmonic lift", "bright chorus release", "open vowel hooks", "high-energy emotional payoff"],
+  romantic: ["warm emotional intimacy", "soft melodic phrasing", "heartfelt lyrical tone", "glowing chorus emotion"],
+  dark: ["minor-key tension", "shadowy atmosphere", "low cinematic pressure", "dramatic emotional contrast"],
+  healing: ["gentle emotional resolution", "soft harmonic warmth", "calming vocal delivery", "safe spacious atmosphere"],
+  aggressive: ["hard transient impact", "distorted energy", "driving rhythmic pressure", "high-intensity release"],
+  nostalgic: ["memory-triggering warmth", "familiar melodic shape", "soft analog color", "emotional past-tense glow"],
+  spiritual: ["ritual feeling", "transcendent vocal layering", "hypnotic repetition", "sacred emotional atmosphere"],
+  dreamy: ["floating emotional softness", "hazy atmospheric blur", "ethereal melodic flow", "weightless sonic texture"],
+  cinematic: ["wide emotional space", "orchestral tension", "slow dramatic build", "large-scale atmosphere"],
+  intimate: ["close emotional vocal", "human breath detail", "personal lyrical tone", "soft dynamic space"],
+  festival: ["huge crowd payoff", "anthemic chorus lift", "gang vocal energy", "explosive final section"],
+  dance: ["body-moving groove", "steady pulse", "rhythmic lift", "physical momentum"],
+  ambient: ["floating atmosphere", "slow texture evolution", "spacious reverb field", "soft emotional suspension"],
+  orchestral: ["cinematic strings", "dramatic harmonic swell", "large emotional arrangement", "epic dynamic contrast"],
+  acoustic: ["organic string texture", "human performance warmth", "natural room intimacy", "soft dynamic realism"],
+  electronic: ["modern synth architecture", "pulsing low-end movement", "digital texture design", "precise rhythmic programming"],
+  industrial: ["metallic percussion", "mechanical rhythmic force", "distorted texture pressure", "dark machine-like atmosphere"],
+  pop: ["clear chorus identity", "simple memorable phrasing", "radio-ready structure", "instant melodic accessibility"],
+  rock: ["guitar-driven energy", "anthemic drum impact", "raw vocal urgency", "powerful chorus lift"],
+  metal: ["heavy riff pressure", "double-kick intensity", "dark harmonic weight", "aggressive vocal power"],
+  jazz: ["extended harmonic color", "swing-informed phrasing", "improvisational feel", "sophisticated melodic movement"],
+  folk: ["storytelling intimacy", "organic acoustic roots", "communal singalong feeling", "earthy emotional honesty"],
+  trap: ["808 bass pressure", "fast hi-hat movement", "dark minimal space", "sharp rhythmic drops"],
+  reggae: ["offbeat guitar skank", "warm rolling bassline", "laid-back rhythmic bounce", "sunny vocal phrasing"],
+  techno: ["mechanical pulse", "hypnotic repetition", "minimal rhythmic drive", "late-night club energy"],
+  house: ["four-on-the-floor groove", "warm dance pulse", "uplifting rhythmic flow", "club-ready momentum"],
+  synthwave: ["retro-futuristic synth glow", "80s-inspired atmosphere", "nostalgic electronic color", "neon cinematic energy"],
+  hyperpop: ["chaotic digital energy", "glitchy texture movement", "maximalist emotional expression", "extreme melodic contrast"],
+  afrobeat: ["rolling percussion groove", "sunlit rhythmic bounce", "layered rhythmic interplay", "warm communal movement"],
+  latin: ["syncopated percussion", "warm rhythmic guitar", "danceable groove", "bright melodic movement"],
+  balkan: ["asymmetrical rhythmic movement", "folk ornamentation", "dramatic ethnic tension", "raw communal energy"],
+  arabic: ["maqam-inspired melodic color", "ornamental vocal turns", "desert cinematic atmosphere", "microtonal emotional tension"],
+  african: ["polyrhythmic groove", "call-and-response energy", "earthy percussion movement", "communal rhythmic pulse"],
+  japanese: ["minimal atmospheric restraint", "delicate melodic space", "soft ambient clarity", "ritual quietness"],
+  nordic: ["cold cinematic spaciousness", "folk-like melodic purity", "wide atmospheric depth", "mythic emotional scale"],
+  gospel: ["soulful vocal power", "spiritual emotional release", "collective choir energy", "uplifting harmonic movement"],
+  tribal: ["ritual percussion pulse", "hypnotic drum repetition", "earthy physical rhythm", "collective chant energy"],
+  experimental: ["unexpected sonic behavior", "abstract structural movement", "non-traditional atmosphere", "creative unpredictability"]
+};
+
+// ===============================
+// REACTION ENGINE
+// ===============================
+
+const reactionRules = [
+  { trigger: ["melancholic", "ambient"], effects: ["slow emotional pacing", "large atmospheric reverb", "soft rhythmic movement"] },
+  { trigger: ["melancholic", "balkan"], effects: ["dramatic folk sadness", "asymmetrical emotional phrasing", "ethnic melodic ornamentation"] },
+  { trigger: ["festival", "electronic"], effects: ["massive drop contrast", "high-energy kick pattern", "crowd-focused chorus design"] },
+  { trigger: ["spiritual", "gospel"], effects: ["choir-driven emotional release", "sacred call-and-response", "powerful communal climax"] },
+  { trigger: ["dark", "orchestral"], effects: ["low cinematic strings", "dramatic harmonic pressure", "shadowy atmosphere", "epic tension build"] },
+  { trigger: ["romantic", "latin"], effects: ["sensual rhythmic sway", "warm guitar movement", "intimate vocal phrasing", "sunlit romantic groove"] },
+  { trigger: ["dreamy", "pop"], effects: ["hazy melodic softness", "soft-focus chorus glow", "airy vocal doubles", "gentle radio accessibility"] }
+];
+
+// ===============================
+// LOVECHILD DNA TRAIT ENGINE
+// ===============================
+
+const traitDNA = {
+  groove: "body-moving groove architecture, rhythmic identity, physical listener connection",
+  rhythm: "rhythmic pulse, timing behavior, movement psychology",
+  melody: "memorable melodic contour, singable phrase shape, emotional interval movement",
+  harmony: "harmonic color, emotional chord movement, tension-and-release foundation",
+  vocals: "vocal personality, delivery style, emotional performance identity",
+  lyrics: "lyrical worldview, phrase economy, emotional storytelling behavior",
+  emotion: "core emotional universe, vulnerability, listener attachment",
+  atmosphere: "sonic space, mood environment, immersive emotional world",
+  production: "mix identity, texture design, sonic polish, spatial architecture",
+  structure: "arrangement pacing, section contrast, energy curve",
+  chorus: "chorus payoff, singalong architecture, emotional release point",
+  hooks: "earworm repetition, dopamine-triggering phrases, immediate memory imprint",
+  replay: "replay value, retention loops, subconscious familiarity",
+  commercial: "mainstream accessibility, streaming-era pacing, radio-ready clarity"
+};
+
+function extractTraitDNA(traitsText) {
+  const lower = traitsText.toLowerCase();
+  let results = [];
+
+  Object.keys(traitDNA).forEach(key => {
+    if (lower.includes(key)) results.push(traitDNA[key]);
+  });
+
+  if (traitsText.trim()) {
+    results.push(`custom inherited direction: ${traitsText.trim()}`);
+  }
+
+  return [...new Set(results)].join(", ");
+}
+
+function evolutionDescription(level) {
+  const map = {
+    "1": "close relative, recognizable inheritance, subtle improvement",
+    "2": "enhanced hybrid, balanced fusion, clearer hooks",
+    "3": "strong mutation, best traits amplified, fresh commercial identity",
+    "4": "radical reinvention, bold transformation, original sonic species",
+    "5": "new species, only the strongest DNA remains, highly original musical organism"
+  };
+
+  return map[level] || map["3"];
+}
+
+function makeLovechildDNA() {
+  const parentA = value("parentA");
+  const parentB = value("parentB");
+  const parentC = value("parentC");
+  const traitsA = value("parentATraits");
+  const traitsB = value("parentBTraits");
+  const goal = value("lovechildGoal");
+  const level = value("evolutionLevel") || "3";
+
+  const dnaA = extractTraitDNA(traitsA);
+  const dnaB = extractTraitDNA(traitsB);
+  const parentCText = parentC ? `\nParent C Mutation Source: ${parentC}` : "";
+
+  const parentCLogic = parentC
+    ? `third-parent mutation energy, unexpected crossover identity, extra originality pressure`
+    : "";
+
+  const synthesis = cleanJoin([
+    dnaA,
+    dnaB,
+    parentCLogic,
+    goal,
+    evolutionDescription(level),
+    "extract strongest traits only",
+    "remove weak imitation",
+    "increase emotional impact",
+    "increase replay value",
+    "strengthen chorus payoff",
+    "improve hook memorability",
+    "improve listener retention",
+    "create a new musical organism instead of copying references"
+  ]);
+
+  const output =
+`LOVECHILD DNA ENGINE
+
+Parent A: ${parentA || "Not specified"}
+Inherited DNA A:
+${dnaA || "No specific traits selected"}
+
+Parent B: ${parentB || "Not specified"}
+Inherited DNA B:
+${dnaB || "No specific traits selected"}${parentCText}
+
+Evolution Level: ${level}
+Evolution Meaning: ${evolutionDescription(level)}
+
+Final Goal:
+${goal || "Create the strongest possible hybrid song"}
+
+Lovechild Synthesis:
+${synthesis}
+
+Creative Command:
+Do not imitate the parents directly. Extract their strongest musical DNA, improve it, evolve it, and create a new original song species.`;
+
+  lovechildDNA = synthesis;
+
+  document.getElementById("lovechildOutput").value = output;
+  updateCounter("lovechildOutput", "lovechildCount");
+
+  const styleRef = document.getElementById("styleReference");
+  const soundRef = document.getElementById("soundReference");
+  const commercialTarget = document.getElementById("commercialTarget");
+
+  if (styleRef && !styleRef.value.trim()) {
+    styleRef.value = cleanJoin([parentA, parentB, parentC, "lovechild hybrid"]);
+  }
+
+  if (soundRef) {
+    soundRef.value = cleanJoin([soundRef.value, synthesis]);
+  }
+
+  if (commercialTarget && goal) {
+    commercialTarget.value = cleanJoin([commercialTarget.value, goal]);
+  }
+}
+
+// ===============================
+// HELPERS
+// ===============================
+
+function value(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+
+function cleanJoin(items) {
+  return items.filter(item => item && item.trim() !== "").join(", ");
+}
+
+function randomPick(array) {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+function updateCounter(textareaId, counterId) {
+  const el = document.getElementById(textareaId);
+  const counter = document.getElementById(counterId);
+  if (!el || !counter) return;
+  counter.innerText = `${el.value.length} characters`;
+}
+
+function copyText(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.select();
+  target.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(target.value);
+  alert("Copied!");
+}
+
+function compressText(text, maxLength) {
+  if (text.length <= maxLength) return text;
+
+  const replacements = [
+    ["emotionally", "emot."],
+    ["emotional", "emot."],
+    ["commercial", "comm."],
+    ["production", "prod."],
+    ["melodic", "mel."],
+    ["memorable", "mem."],
+    ["psychological", "psych."],
+    ["chorus", "chrs"],
+    ["vocal", "vox"],
+    ["repetition", "rep."],
+    ["dynamic", "dyn."],
+    ["cinematic", "cine."],
+    ["atmosphere", "atmos."]
+  ];
+
+  let compressed = text;
+
+  replacements.forEach(pair => {
+    compressed = compressed.replaceAll(pair[0], pair[1]);
+  });
+
+  if (compressed.length > maxLength) {
+    compressed = compressed.slice(0, maxLength - 3) + "...";
+  }
+
+  return compressed;
+}
+
+// ===============================
+// DETECTION ENGINES
+// ===============================
+
+function detectDimensionLogic(text) {
+  const lowerText = text.toLowerCase();
+  let results = [];
+
+  Object.keys(dimensionAttributes).forEach(key => {
+    if (lowerText.includes(key)) results = results.concat(dimensionAttributes[key]);
+  });
+
+  reactionRules.forEach(rule => {
+    if (rule.trigger.every(word => lowerText.includes(word))) {
+      results = results.concat(rule.effects);
+    }
+  });
+
+  return [...new Set(results)].join(", ");
+}
+
+function detectInstrumentCharacters(text) {
+  const lowerText = text.toLowerCase();
+  let results = [];
+
+  Object.keys(instrumentCharacters).forEach(key => {
+    if (lowerText.includes(key)) results.push(instrumentCharacters[key]);
+  });
+
+  return [...new Set(results)].join(", ");
+}
+
+// ===============================
+// LYRIC GENERATION HELPERS
+// ===============================
+
+function firstPhrase(text, fallback) {
+  if (!text) return fallback;
+  return text.split(",")[0].trim();
+}
+
+function buildHookPhrase() {
+  const theme = value("lyricTheme").toLowerCase();
+  const emotion = value("emotionalUniverse").toLowerCase();
+  const goal = value("lovechildGoal").toLowerCase();
+
+  if (theme.includes("love") || emotion.includes("romantic") || goal.includes("love")) return "We are the light";
+  if (theme.includes("survival") || theme.includes("struggle")) return "We made it through";
+  if (theme.includes("freedom")) return "We run free";
+  if (theme.includes("rebirth")) return "We rise again";
+  if (theme.includes("loss")) return "I still remember";
+  if (emotion.includes("dark")) return "Out of the dark";
+  if (emotion.includes("healing")) return "We heal in time";
+  if (emotion.includes("euphoric")) return "We come alive";
+
+  return "We will shine";
+}
+
+function buildCoreImages() {
+  const imagery = value("imagery");
+  if (!imagery) return ["fire", "night", "light"];
+  return imagery.split(",").map(i => i.trim()).filter(Boolean).slice(0, 3);
+}
+
+function generateEnglishLyrics() {
+  const theme = firstPhrase(value("lyricTheme"), "love and survival");
+  const story = firstPhrase(value("storyWorld"), "two hearts finding their way back");
+  const emotion = firstPhrase(value("emotionalUniverse"), "hopeful");
+  const vocal = firstPhrase(value("vocalPersonality"), "heartfelt");
+  const images = buildCoreImages();
+  const hook = buildHookPhrase();
+
+  return `[Verse 1]
+I found ${images[0]} in the silence
+I found truth inside the pain
+We were walking through the shadows
+Trying not to break again
+You were more than just a memory
+You were breath when I was tired
+In the ruins of our story
+We were still becoming fire
+
+[Pre-Chorus]
+Step by step
+Heart to heart
+We were broken
+But not apart
+
+[Chorus]
+${hook}
+${hook}
+You and I
+Burning through the night
+After all the storms
+After all the scars
+${hook}
+Right where we are
+
+[Verse 2]
+There was ${images[1] || "night"} on our shoulders
+There was thunder in our bones
+But we carried every heartbeat
+Like a road that led us home
+If the world became an ocean
+I would cross it through the blue
+Every wave that tried to take me
+Brought me closer back to you
+
+[Chorus]
+${hook}
+${hook}
+You and I
+Burning through the night
+After all the storms
+After all the scars
+${hook}
+Right where we are
+
+[Bridge]
+I believed in myself
+Because you believed in me
+When the whole sky fell down
+You were still my melody
+
+[Final Chorus]
+${hook}
+${hook}
+You and I
+Rising into light
+After all the storms
+After all the scars
+${hook}
+Right where we are
+
+[Creative DNA]
+Theme: ${theme}
+Story: ${story}
+Emotion: ${emotion}
+Vocal: ${vocal}`;
+}
+
+function generateBulgarianParallelLyrics() {
+  const hook = "Ще блестим";
+
+  return `[Куплет 1]
+Намерих светлина в тишината
+Намерих истина в скръбта
+Вървяхме двама през сенките
+Без да паднем пак в страха
+Ти не беше само спомен
+Ти бе въздух в тежък ден
+В руините на нашата история
+Огън още гореше в мен
+
+[Предприпев]
+Стъпка по стъпка
+Сърце до сърце
+Бяхме пречупени
+Но не разделени
+
+[Припев]
+${hook}
+${hook}
+Ти и аз
+В мрака ставаме пламък
+След всички бури
+След всеки белег
+${hook}
+Тук, където сме
+
+[Куплет 2]
+Имаше нощ върху раменете
+Имаше гръм във костите ни
+Но пазехме всяко сърцебиене
+Като път към дома ни
+Ако светът стане море
+Ще го премина към теб
+Всяка вълна, що ме блъска
+Пак ме връща при теб
+
+[Припев]
+${hook}
+${hook}
+Ти и аз
+В мрака ставаме пламък
+След всички бури
+След всеки белег
+${hook}
+Тук, където сме
+
+[Бридж]
+Повярвах в себе си
+Защото ти повярва в мен
+Когато небето се срина
+Ти остана моя песен
+
+[Финален припев]
+${hook}
+${hook}
+Ти и аз
+Изгряваме в светлина
+След всички бури
+След всеки белег
+${hook}
+Тук, където сме`;
+}
+
+// ===============================
+// EVENT LISTENERS
+// ===============================
+
+document.getElementById("lovechildBtn").addEventListener("click", makeLovechildDNA);
+
+document.getElementById("evolutionLevel").addEventListener("input", function () {
+  document.getElementById("evolutionValue").innerText = this.value;
+});
+
+document.getElementById("experimentBtn").addEventListener("click", function () {
+  experimentMutation = randomPick(mutationBank);
+  document.getElementById("experimentDisplay").innerText =
+    `Experiment Mutation: ${experimentMutation}`;
+});
+
+document.getElementById("generateBtn").addEventListener("click", function () {
+  const bpm = value("bpm");
+  const instrumentation = value("instrumentation");
+
+  const allInputText = cleanJoin([
+    value("styleReference"),
+    value("soundReference"),
+    value("emotionalUniverse"),
+    value("rhythmicIdentity"),
+    value("sonicTexture"),
+    value("culturalInspiration"),
+    value("vocalPersonality"),
+    value("energyCurve"),
+    value("commercialTarget"),
+    value("experimentalMutation"),
+    instrumentation,
+    value("productionStyle"),
+    value("lyricTheme"),
+    value("storyWorld"),
+    value("imagery"),
+    value("listenerPsychology"),
+    lovechildDNA
+  ]);
+
+  const intelligentAdditions = detectDimensionLogic(allInputText);
+  const instrumentAdditions = detectInstrumentCharacters(instrumentation);
+
+  const stylePrompt = cleanJoin([
+    value("styleReference"),
+    value("soundReference"),
+    value("emotionalUniverse"),
+    value("rhythmicIdentity"),
+    value("sonicTexture"),
+    value("culturalInspiration"),
+    value("vocalPersonality"),
+    value("energyCurve"),
+    value("commercialTarget"),
+    value("experimentalMutation"),
+    experimentMutation,
+    lovechildDNA,
+    instrumentation,
+    instrumentAdditions,
+    intelligentAdditions,
+    value("productionStyle"),
+    "hook-focused arrangement",
+    "immersive stereo image",
+    "clear emotional identity",
+    "memorable chorus behavior",
+    bpm ? `${bpm} BPM` : ""
+  ]);
+
+  const metaPrompt = cleanJoin([
+    "Create a psychologically addictive song",
+    "strong first-10-second identity",
+    "memorable hooks",
+    "tension and release",
+    "focused emotional arc",
+    "satisfying chorus payoff",
+    "organic replay value",
+    "vocal intimacy",
+    "dynamic contrast",
+    "final chorus bigger than the first",
+    "lovechild DNA synthesis",
+    lovechildDNA,
+    intelligentAdditions,
+    instrumentAdditions
+  ]);
+
+  const lyricsPrompt = cleanJoin([
+    value("lyricTheme"),
+    value("storyWorld"),
+    value("imagery"),
+    value("languageMode"),
+    value("listenerPsychology"),
+    value("lovechildGoal"),
+    "verse, pre-chorus, chorus, verse, chorus, bridge, final chorus",
+    "short memorable phrases",
+    "simple but poetic language",
+    "vowel-heavy singable hooks",
+    "emotionally honest chorus",
+    "strong repetition",
+    "clear emotional lift"
+  ]);
+
+  const combinedLyrics = compressText(metaPrompt + "\n\n" + lyricsPrompt, 1024);
+
+  document.getElementById("styleOutput").value = stylePrompt;
+  document.getElementById("metaOutput").value = metaPrompt;
+  document.getElementById("lyricsOutput").value = lyricsPrompt;
+  document.getElementById("combinedLyricsOutput").value = combinedLyrics;
+
+  updateCounter("styleOutput", "styleCount");
+  updateCounter("metaOutput", "metaCount");
+  updateCounter("lyricsOutput", "lyricsCount");
+
+  const combinedCount = document.getElementById("combinedCount");
+  combinedCount.innerText = `${combinedLyrics.length} / 1024 characters`;
+  combinedCount.style.color = combinedLyrics.length > 1024 ? "#ff5c5c" : "#00e0a8";
+});
+
+document.getElementById("lyricsBtn").addEventListener("click", function () {
+  document.getElementById("englishLyricsOutput").value = generateEnglishLyrics();
+  document.getElementById("bulgarianLyricsOutput").value = generateBulgarianParallelLyrics();
+
+  updateCounter("englishLyricsOutput", "englishLyricsCount");
+  updateCounter("bulgarianLyricsOutput", "bulgarianLyricsCount");
+});
+
+// ===============================
+// RESET ENGINE
+// ===============================
+
+function resetEngine() {
+  const fields = [
+    "parentA", "parentATraits", "parentB", "parentBTraits", "parentC",
+    "lovechildGoal", "lovechildOutput",
+    "song", "artist", "styleReference", "soundReference",
+    "emotionalUniverse", "rhythmicIdentity", "sonicTexture",
+    "culturalInspiration", "vocalPersonality", "energyCurve",
+    "commercialTarget", "experimentalMutation", "bpm",
+    "instrumentation", "productionStyle", "songStructure",
+    "lyricTheme", "storyWorld", "imagery", "languageMode",
+    "styleOutput", "metaOutput", "lyricsOutput",
+    "combinedLyricsOutput", "englishLyricsOutput", "bulgarianLyricsOutput"
+  ];
+
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+
+  experimentMutation = "";
+  lovechildDNA = "";
+
+  document.getElementById("experimentDisplay").innerText = "Experiment Mutation: None";
+  document.getElementById("evolutionValue").innerText = "3";
+  document.getElementById("evolutionLevel").value = "3";
+
+  updateCounter("lovechildOutput", "lovechildCount");
+  updateCounter("styleOutput", "styleCount");
+  updateCounter("metaOutput", "metaCount");
+  updateCounter("lyricsOutput", "lyricsCount");
+  updateCounter("englishLyricsOutput", "englishLyricsCount");
+  updateCounter("bulgarianLyricsOutput", "bulgarianLyricsCount");
+
+  document.getElementById("combinedCount").innerText = "0 / 1024 characters";
+}
